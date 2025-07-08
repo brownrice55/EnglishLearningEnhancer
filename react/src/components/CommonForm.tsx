@@ -1,16 +1,14 @@
 import { useForm } from "react-hook-form";
+import { useState, useEffect } from "react";
 import type { SubmitHandler, SubmitErrorHandler } from "react-hook-form";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
-
-type Inputs = {
-  slashTextEn: string;
-  textJa: string;
-  slashTextJa: string;
-  notes: string;
-};
+import { getData } from "../utils/common";
+import type { Inputs } from "../types/inputs.type";
 
 export default function CommonForm() {
+  const originalData = getData();
+  const [data, setData] = useState<Map<number, Inputs>>(originalData);
   const defaultValues = {
     slashTextEn: "",
     textJa: "",
@@ -18,16 +16,35 @@ export default function CommonForm() {
     notes: "",
   };
 
+  const keysArray: number[] = data.size ? Array.from(data.keys()) : [];
+  let nextId: number = data.size ? keysArray[keysArray.length - 1] : 0;
+
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    reset,
+    formState: { errors, isSubmitSuccessful },
   } = useForm<Inputs>({
     defaultValues,
+    mode: "onChange",
   });
 
-  const onsubmit: SubmitHandler<Inputs> = (data) => console.log(data);
+  const onsubmit: SubmitHandler<Inputs> = (values) => {
+    ++nextId;
+    data.set(nextId, values);
+    localStorage.setItem(
+      "EnglishLearningEnhancerData",
+      JSON.stringify([...data])
+    );
+    setData(data);
+  };
   const onerror: SubmitErrorHandler<Inputs> = (err) => console.log(err);
+
+  useEffect(() => {
+    if (isSubmitSuccessful) {
+      reset();
+    }
+  }, [isSubmitSuccessful, reset]);
 
   return (
     <Form onSubmit={handleSubmit(onsubmit, onerror)} noValidate>
@@ -100,7 +117,7 @@ export default function CommonForm() {
       </Form.Group>
 
       <div className="text-center">
-        <Button variant="primary" type="submit" className="py-3 px-5 ">
+        <Button variant="primary" type="submit" className="py-3 px-5">
           登録
         </Button>
       </div>
