@@ -1,4 +1,5 @@
 import Header from "../components/Header";
+import CommonForm from "../components/CommonForm";
 
 export default function Add() {
   return (
@@ -9,6 +10,7 @@ export default function Add() {
         keywords="英語,英語 勉強"
       />
       <p>新規追加</p>
+      <CommonForm />
     </>
   );
 }
