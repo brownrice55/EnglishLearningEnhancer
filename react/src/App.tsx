@@ -20,7 +20,7 @@ function App() {
               <Nav.Link href="/dictation">ディクテーション</Nav.Link>
               <NavDropdown title="設定" id="basic-nav-dropdown">
                 <NavDropdown.Item href="/add">新規追加</NavDropdown.Item>
-                <NavDropdown.Item href="/add">編集・削除</NavDropdown.Item>
+                <NavDropdown.Item href="/edit">編集・削除</NavDropdown.Item>
                 <NavDropdown.Item href="/other">その他</NavDropdown.Item>
               </NavDropdown>
             </Nav>

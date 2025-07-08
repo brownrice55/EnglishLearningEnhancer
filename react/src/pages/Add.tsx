@@ -10,7 +10,7 @@ export default function Add() {
         keywords="英語,英語 勉強"
       />
       <p>新規追加</p>
-      <CommonForm />
+      <CommonForm selectedKey={0} onUpdate={() => {}} isCompleted={false} />
     </>
   );
 }
