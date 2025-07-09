@@ -1,4 +1,5 @@
 import Header from "../components/Header";
+import FormPractice from "../components/FormPractice";
 
 export default function Typing() {
   return (
@@ -8,7 +9,7 @@ export default function Typing() {
         description="写経で英語力を強化します"
         keywords="写経,英語 写経"
       />
-      <p>写経</p>
+      <FormPractice title="typing" />
     </>
   );
 }

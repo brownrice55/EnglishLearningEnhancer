@@ -7,7 +7,7 @@ import { getData } from "../utils/common";
 import type { Inputs } from "../types/inputs.type";
 
 import Header from "../components/Header";
-import CommonForm from "../components/CommonForm";
+import FormSettings from "../components/FormSettings";
 
 export default function Edit() {
   const originalData = getData();
@@ -48,7 +48,6 @@ export default function Edit() {
         description="編集と削除のページです"
         keywords="英語,英語 勉強"
       />
-      <p>編集・削除</p>
       <ListGroup className={classnameForDisplay[0]}>
         {[...data].map(([key, val]) => (
           <ListGroup.Item className="row" key={key}>
@@ -67,7 +66,7 @@ export default function Edit() {
         ))}
       </ListGroup>
       <div className={classnameForDisplay[1]}>
-        <CommonForm
+        <FormSettings
           selectedKey={selectedKey}
           isCompleted={false}
           onUpdate={handleUpdate}

@@ -8,7 +8,6 @@ export default function Other() {
         description="その他の設定のページです"
         keywords="英語,英語 勉強"
       />
-      <p>その他の設定</p>
     </>
   );
 }

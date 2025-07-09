@@ -1,4 +1,5 @@
 import Header from "../components/Header";
+import FormPractice from "../components/FormPractice";
 
 export default function Reading() {
   return (
@@ -8,7 +9,7 @@ export default function Reading() {
         description="速読で英語力を強化します"
         keywords="速読,英語 速読"
       />
-      <p>速読</p>
+      <FormPractice title="reading" />
     </>
   );
 }

@@ -1,4 +1,5 @@
 import Header from "../components/Header";
+import FormPractice from "../components/FormPractice";
 
 export default function Dictation() {
   return (
@@ -8,7 +9,7 @@ export default function Dictation() {
         description="ディクテーションで英語力を強化します"
         keywords="ディクテーション,英語 ディクテーション"
       />
-      <p>ディクテーション</p>
+      <FormPractice title="dictation" />
     </>
   );
 }

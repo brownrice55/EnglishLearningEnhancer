@@ -12,7 +12,7 @@ type FormProps = {
   onUpdate?: (value: boolean) => void;
 };
 
-export default function CommonForm({
+export default function FormSettings({
   selectedKey,
   isCompleted,
   onUpdate,
