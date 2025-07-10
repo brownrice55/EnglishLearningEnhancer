@@ -1,16 +1,34 @@
+import { useState } from "react";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
+
+import Reading from "./Reading";
+
+import { getData, getRandomIndexArray } from "../utils/common";
+import type { Inputs } from "../types/inputs.type";
 
 type FormProps = {
   title: string;
 };
 
 export default function FormPractice({ title }: FormProps) {
+  const originalData = getData();
+  const [data, setData] = useState<Map<number, Inputs>>(originalData);
+
+  const randomIndexArray = getRandomIndexArray(data.size);
+
+  const handleSelectQuestions = () => {
+    setData(originalData); //仮
+  };
+
   return (
     <>
       <Form>
         <Form.Group>
-          <Form.Select aria-label="Default select example">
+          <Form.Select
+            aria-label="Default select example"
+            onChange={handleSelectQuestions}
+          >
             <option>全ての問題</option>
             <option value="1">チェックをつけた問題のみ</option>
             <option value="2">練習する問題を選ぶ</option>
@@ -45,7 +63,7 @@ export default function FormPractice({ title }: FormProps) {
         )}
         <div className="text-center my-4">
           {title === "reading" ? (
-            <Button className="py-3 px-5">開始</Button>
+            <Reading data={data} randomIndexArray={randomIndexArray} />
           ) : title === "typing" ? (
             <Button className="py-3 px-5">開始typing</Button>
           ) : title === "writing" ? (
