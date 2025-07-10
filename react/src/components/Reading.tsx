@@ -2,17 +2,13 @@ import { useState, useRef, useEffect } from "react";
 import Button from "react-bootstrap/Button";
 import Stack from "react-bootstrap/Stack";
 import type { Inputs } from "../types/inputs.type";
-
-type DataProps = {
-  data: Map<number, Inputs>;
-  randomIndexArray: number[];
-};
+import type { DataProps } from "../types/dataprops.type";
 
 export default function Reading({ data, randomIndexArray }: DataProps) {
   const [currentIndex, setCurrentIndex] = useState<number>(0);
-
   const currentKey: number = randomIndexArray[currentIndex] + 1;
   const displaySentence: Inputs | undefined = data.get(currentKey);
+
   const sentenceNum: number = displaySentence
     ? displaySentence.slashTextEn.split(" / ").length
     : 0;
@@ -55,7 +51,7 @@ export default function Reading({ data, randomIndexArray }: DataProps) {
   const handleDisplaySentence = () => {
     setIsTimerStarted(true);
     setCurrentIndex((prev) =>
-      prev === randomIndexArray.length - 1 ? randomIndexArray[0] + 1 : prev + 1
+      prev === randomIndexArray.length - 1 ? 0 : prev + 1
     );
   };
 
