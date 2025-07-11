@@ -57,12 +57,13 @@ export default function Dictation({
       prev === randomIndexArray.length - 1 ? 0 : prev + 1
     );
     setIsFirstTime(true);
+    speechSynthesis.cancel();
+    setVoiceBtnText("音声スタート");
+    setIsPlaying(false);
   };
 
   const handleVoice = () => {
     if (!isPlaying) {
-      console.log(currentIndex + ":handleVoice");
-      console.log(currentKey);
       voice = new SpeechSynthesisUtterance(displayEnglishText);
       voice.lang = valuesForVoice[0];
       voice.rate = valuesForVoice[1];

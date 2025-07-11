@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import Form from "react-bootstrap/Form";
 
 import Reading from "./Reading";
@@ -17,15 +17,16 @@ export default function FormPractice({ title }: FormProps) {
   const originalData = getData();
   const [data, setData] = useState<Map<number, Inputs>>(originalData);
 
-  const randomIndexArray = getRandomIndexArray(data.size);
+  const randomIndexArray = useMemo(() => getRandomIndexArray(data.size), []);
 
-  const [dataSelected, setDateSelected] = useState<string>("1");
+  const [dataSelected, setDataSelected] = useState<string>("1");
   const [voiceSelected, setVoiceSelected] = useState<string>("en-US");
   const [rateSelected, setRateSelected] = useState<string>("0.5");
 
-  const handleSelectQuestions = () => {
-    setData(originalData); //仮
-  };
+  useEffect(() => {
+    // setData();後で
+    console.log("dataを更新");
+  }, [dataSelected]);
 
   return (
     <>
@@ -35,11 +36,11 @@ export default function FormPractice({ title }: FormProps) {
             aria-label="dataSelect"
             id="dataSelect"
             value={dataSelected}
-            onChange={handleSelectQuestions}
+            onChange={(e) => setDataSelected(e.target.value)}
           >
-            <option>全ての問題</option>
-            <option value="1">チェックをつけた問題のみ</option>
-            <option value="2">練習する問題を選ぶ</option>
+            <option value="1">全ての問題</option>
+            <option value="2">チェックをつけた問題のみ</option>
+            <option value="3">練習する問題を選ぶ</option>
           </Form.Select>
         </Form.Group>
         {title === "typing" ? (
