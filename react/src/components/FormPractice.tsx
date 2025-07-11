@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import Form from "react-bootstrap/Form";
-import Button from "react-bootstrap/Button";
 
 import Reading from "./Reading";
 // import Typing from "./Typing";
 import Writing from "./Writing";
+import Dictation from "./Dictation";
 
 import { getData, getRandomIndexArray } from "../utils/common";
 import type { Inputs } from "../types/inputs.type";
@@ -19,6 +19,10 @@ export default function FormPractice({ title }: FormProps) {
 
   const randomIndexArray = getRandomIndexArray(data.size);
 
+  const [dataSelected, setDateSelected] = useState<string>("1");
+  const [voiceSelected, setVoiceSelected] = useState<string>("en-US");
+  const [rateSelected, setRateSelected] = useState<string>("0.5");
+
   const handleSelectQuestions = () => {
     setData(originalData); //仮
   };
@@ -28,7 +32,9 @@ export default function FormPractice({ title }: FormProps) {
       <Form>
         <Form.Group>
           <Form.Select
-            aria-label="Default select example"
+            aria-label="dataSelect"
+            id="dataSelect"
+            value={dataSelected}
             onChange={handleSelectQuestions}
           >
             <option>全ての問題</option>
@@ -52,7 +58,12 @@ export default function FormPractice({ title }: FormProps) {
           <>
             <Form.Group>
               <p className="my-3">自動音声の種類</p>
-              <Form.Select aria-label="Default select example">
+              <Form.Select
+                aria-label="voiceSelect"
+                id="voiceSelect"
+                value={voiceSelected}
+                onChange={(e) => setVoiceSelected(e.target.value)}
+              >
                 <option value="en-US">アメリカ英語</option>
                 <option value="en-CA">カナダ英語</option>
                 <option value="en-GB">イギリス英語（今のところ非推奨）</option>
@@ -63,11 +74,14 @@ export default function FormPractice({ title }: FormProps) {
             </Form.Group>
             <Form.Group>
               <p className="my-3">自動音声の速度</p>
-              <Form.Select aria-label="Default select example">
+              <Form.Select
+                aria-label="rateSelect"
+                id="rateSelect"
+                value={rateSelected}
+                onChange={(e) => setRateSelected(e.target.value)}
+              >
                 <option value="0.3">遅い</option>
-                <option value="0.5" selected>
-                  普通
-                </option>
+                <option value="0.5">普通</option>
                 <option value="1">速い</option>
               </Form.Select>
             </Form.Group>
@@ -84,7 +98,12 @@ export default function FormPractice({ title }: FormProps) {
           title === "writing" ? (
             <Writing data={data} randomIndexArray={randomIndexArray} />
           ) : title === "dictation" ? (
-            <Button className="py-3 px-5">音声スタート</Button>
+            <Dictation
+              data={data}
+              randomIndexArray={randomIndexArray}
+              voiceSelected={voiceSelected}
+              rateSelected={rateSelected}
+            />
           ) : (
             ""
           )}
