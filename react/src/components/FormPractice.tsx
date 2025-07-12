@@ -2,7 +2,7 @@ import { useState, useMemo, useEffect } from "react";
 import Form from "react-bootstrap/Form";
 
 import Reading from "./Reading";
-// import Typing from "./Typing";
+import Typing from "./Typing";
 import Writing from "./Writing";
 import Dictation from "./Dictation";
 
@@ -22,6 +22,7 @@ export default function FormPractice({ title }: FormProps) {
   const [dataSelected, setDataSelected] = useState<string>("1");
   const [voiceSelected, setVoiceSelected] = useState<string>("en-US");
   const [rateSelected, setRateSelected] = useState<string>("0.5");
+  const [isSlashSelected, setIsSlashSelected] = useState<boolean>(true);
 
   useEffect(() => {
     // setData();後で
@@ -51,6 +52,8 @@ export default function FormPractice({ title }: FormProps) {
                   type="switch"
                   id="custom-switch"
                   label="スラッシュ付き"
+                  checked={isSlashSelected}
+                  onChange={(e) => setIsSlashSelected(e.target.checked)}
                 />
               </Form.Group>
             </div>
@@ -94,9 +97,12 @@ export default function FormPractice({ title }: FormProps) {
           {title === "reading" ? (
             <Reading data={data} randomIndexArray={randomIndexArray} />
           ) : title === "typing" ? (
-            <p>後で</p>
-          ) : // <Typing data={data} randomIndexArray={randomIndexArray} />
-          title === "writing" ? (
+            <Typing
+              data={data}
+              randomIndexArray={randomIndexArray}
+              isSlashSelected={isSlashSelected}
+            />
+          ) : title === "writing" ? (
             <Writing data={data} randomIndexArray={randomIndexArray} />
           ) : title === "dictation" ? (
             <Dictation
