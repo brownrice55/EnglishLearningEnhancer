@@ -21,7 +21,7 @@ export default function FormPractice({ title }: FormProps) {
 
   const [dataSelected, setDataSelected] = useState<string>("1");
   const [voiceSelected, setVoiceSelected] = useState<string>("en-US");
-  const [rateSelected, setRateSelected] = useState<string>("0.5");
+  const [rateSelected, setRateSelected] = useState<number>(0.5);
   const [isSlashSelected, setIsSlashSelected] = useState<boolean>(true);
 
   useEffect(() => {
@@ -82,7 +82,7 @@ export default function FormPractice({ title }: FormProps) {
                 aria-label="rateSelect"
                 id="rateSelect"
                 value={rateSelected}
-                onChange={(e) => setRateSelected(e.target.value)}
+                onChange={(e) => setRateSelected(Number(e.target.value))}
               >
                 <option value="0.3">遅い</option>
                 <option value="0.5">普通</option>

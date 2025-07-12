@@ -8,7 +8,7 @@ export type DataPropsForDictation = {
   data: Map<number, Inputs>;
   randomIndexArray: number[];
   voiceSelected: string;
-  rateSelected: string;
+  rateSelected: number;
 };
 
 export default function Dictation({
@@ -26,7 +26,7 @@ export default function Dictation({
   const [voiceBtnText, setVoiceBtnText] = useState<string>("音声スタート");
   const [isFirstTime, setIsFirstTime] = useState<boolean>(true);
 
-  const [valuesForVoice, setValuesForVoice] = useState<string[]>([
+  const [valuesForVoice, setValuesForVoice] = useState<[string, number]>([
     voiceSelected,
     rateSelected,
   ]);
@@ -38,7 +38,7 @@ export default function Dictation({
   let voice = new SpeechSynthesisUtterance(displayEnglishText);
 
   useEffect(() => {
-    setValuesForVoice([voiceSelected, rateSelected]);
+    setValuesForVoice([voiceSelected, Number(rateSelected)]);
     if (speechSynthesis.speaking) {
       speechSynthesis.cancel();
       setVoiceBtnText("再生");

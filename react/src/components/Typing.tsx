@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import Button from "react-bootstrap/Button";
 import Stack from "react-bootstrap/Stack";
-import Form from "react-bootstrap/Form";
 import type { Inputs } from "../types/inputs.type";
 
 type DataPropsForTyping = {
@@ -31,35 +30,43 @@ export default function Typing({
 
   let slashSentenceCnt = 0;
   let cnt = 0;
-  let currentSlashEnArray = displaySentence.slashTextEn.split(" / ");
-  let currentSlashJaArray = displaySentence.slashTextJa.split(" / ");
+  let currentSlashEnArray = displaySentence
+    ? displaySentence.slashTextEn.split(" / ")
+    : [];
+  let currentSlashJaArray = displaySentence
+    ? displaySentence.slashTextJa.split(" / ")
+    : [];
   let slashSentenceLen = currentSlashEnArray[0].length;
   let slashResult = currentSlashEnArray[0];
 
   useEffect(() => {
     cnt = 0;
     slashSentenceCnt = 0;
-    currentSlashEnArray = displaySentence.slashTextEn.split(" / ");
-    currentSlashJaArray = displaySentence.slashTextJa.split(" / ");
+    currentSlashEnArray = displaySentence
+      ? displaySentence.slashTextEn.split(" / ")
+      : [];
+    currentSlashJaArray = displaySentence
+      ? displaySentence.slashTextJa.split(" / ")
+      : [];
     slashSentenceLen = currentSlashEnArray[0].length;
     slashResult = currentSlashEnArray[0];
 
     window.addEventListener("keydown", typing);
   }, [currentIndex, currentKey, displaySentence]);
 
-  const typing = (event) => {
-    let keyCode: string = event ? event.key : "";
+  const typing = (event: KeyboardEvent) => {
+    let eventKey: string = event ? event.key : "";
     const slashSentence = () => {
       if (
         !slashSentenceCnt ||
-        currentSlashEnArray[cnt].charAt(slashSentenceCnt) === keyCode
+        currentSlashEnArray[cnt].charAt(slashSentenceCnt) === eventKey
       ) {
         if (
-          currentSlashEnArray[cnt].charAt(slashSentenceCnt) == keyCode &&
-          keyCode !== "duplication"
+          currentSlashEnArray[cnt].charAt(slashSentenceCnt) == eventKey &&
+          eventKey !== "duplication"
         ) {
           ++slashSentenceCnt;
-          keyCode = "duplication";
+          eventKey = "duplication";
         }
         slashResult = currentSlashEnArray[cnt].substring(
           slashSentenceCnt,
