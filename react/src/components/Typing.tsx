@@ -31,16 +31,31 @@ export default function Typing({
   const charIndexRef = useRef(charIndex);
   const [isStarted, setIsStarted] = useState<boolean>(false);
 
+  const [charIndex2, setCharIndex2] = useState<number>(0);
+  const currentTextForDisplay: string = currentText
+    ? currentText.slashTextEn.replace(/\s\/\s/g, " ").replace(/\s+/g, " ")
+    : "";
+  const currentTextJaForDisplay: string = currentText
+    ? currentText.textJa.replace(/\s+/g, " ")
+    : "";
+  const charIndexRef2 = useRef(charIndex2);
+
   const handleStart = () => {
     setIsStarted(true);
   };
 
   useEffect(() => {
+    if (!isSlashSelected) {
+      return;
+    }
     sentenceIndexRef.current = sentenceIndex;
     charIndexRef.current = charIndex;
-  }, [sentenceIndex, charIndex]);
+  }, [sentenceIndex, charIndex, isSlashSelected]);
 
   useEffect(() => {
+    if (!isSlashSelected) {
+      return;
+    }
     const handleTyping = (event: KeyboardEvent) => {
       const currentSentence = sentences[sentenceIndexRef.current] || "";
       const expectedChar = currentSentence.charAt(charIndexRef.current);
@@ -65,7 +80,36 @@ export default function Typing({
 
     window.addEventListener("keydown", handleTyping);
     return () => window.removeEventListener("keydown", handleTyping);
-  }, [sentences, randomIndexArray.length]);
+  }, [sentences, randomIndexArray.length, isSlashSelected]);
+
+  useEffect(() => {
+    if (isSlashSelected) {
+      return;
+    }
+    charIndexRef2.current = charIndex2;
+  }, [charIndex2, isSlashSelected]);
+
+  useEffect(() => {
+    if (isSlashSelected) {
+      return;
+    }
+    const handleTyping2 = (event: KeyboardEvent) => {
+      const expectedChar = currentTextForDisplay.charAt(charIndexRef2.current);
+      if (event.key === expectedChar) {
+        if (charIndexRef2.current + 1 < currentTextForDisplay.length) {
+          setCharIndex2((prev) => prev + 1);
+        } else {
+          setCurrentIndex((prev) =>
+            prev === randomIndexArray.length - 1 ? 0 : prev + 1
+          );
+          setCharIndex2(0);
+        }
+      }
+    };
+
+    window.addEventListener("keydown", handleTyping2);
+    return () => window.removeEventListener("keydown", handleTyping2);
+  }, [currentText, randomIndexArray.length, isSlashSelected]);
 
   useEffect(() => {
     setSentenceIndex(0);
@@ -91,7 +135,15 @@ export default function Typing({
             </Stack>
           ))
         ) : (
-          ""
+          <Stack gap={2} className="text-start p-3 py-2">
+            <p>
+              {currentTextForDisplay.substring(
+                charIndex2,
+                currentTextForDisplay.length
+              )}
+            </p>
+            <p>{currentTextJaForDisplay}</p>
+          </Stack>
         )
       ) : (
         <Button className="py-3 px-5" onClick={handleStart}>
