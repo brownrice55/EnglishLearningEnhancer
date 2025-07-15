@@ -28,6 +28,7 @@ export default function FormSettings({
     textJa: "",
     slashTextJa: "",
     notes: "",
+    isChecked: false,
   };
 
   const btnText: string = selectedKey ? "上書き保存する" : "登録する";
@@ -52,6 +53,9 @@ export default function FormSettings({
   const onsubmit: SubmitHandler<Inputs> = (values) => {
     if (!selectedKey) {
       ++nextId;
+    }
+    if (!selectedKey) {
+      values.isChecked = false;
     }
     data.set(nextId, values);
     localStorage.setItem(
@@ -150,7 +154,7 @@ export default function FormSettings({
         <div className="text-danger pt-2">{errors.slashTextJa?.message}</div>
       </Form.Group>
 
-      <Form.Group className="mb-2">
+      <Form.Group className="mb-3">
         <Form.Label htmlFor="notes">
           <p>
             備考（ヒント）
@@ -165,6 +169,19 @@ export default function FormSettings({
           {...register("notes")}
         />
       </Form.Group>
+
+      {selectedKey ? (
+        <Form.Group className="mb-3">
+          <Form.Check
+            inline
+            id="isChecked"
+            label="たくさん練習したい"
+            {...register("isChecked")}
+          />
+        </Form.Group>
+      ) : (
+        ""
+      )}
 
       <div className="text-center">
         {selectedKey && selectedData ? (

@@ -3,4 +3,5 @@ export type Inputs = {
   textJa: string;
   slashTextJa: string;
   notes: string;
+  isChecked: boolean;
 };
