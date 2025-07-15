@@ -17,8 +17,7 @@ export default function Typing({
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [sentenceIndex, setSentenceIndex] = useState<number>(0);
   const [charIndex, setCharIndex] = useState<number>(0);
-
-  const currentKey: number = randomIndexArray[currentIndex] + 1;
+  const currentKey: number = randomIndexArray[currentIndex];
   const currentText: Inputs | undefined = data.get(currentKey);
   const sentences: string[] = currentText
     ? currentText.slashTextEn.replace(/\s+/g, " ").split(" / ")

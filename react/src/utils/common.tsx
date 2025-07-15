@@ -16,12 +16,10 @@ export function getData() {
   return data;
 }
 
-export function getRandomIndexArray(aLength: number) {
-  const array: number[] = [];
-  for (let cnt = 0; cnt < aLength; ++cnt) {
-    array.push(cnt);
-  }
-  for (let cnt = aLength - 1; cnt > 0; --cnt) {
+export function getRandomIndexArray(aData: Map<number, Inputs>) {
+  const data = aData;
+  const array = Array.from(data.keys());
+  for (let cnt = array.length - 1; cnt > 0; --cnt) {
     const random = Math.floor(Math.random() * (cnt + 1));
     [array[cnt], array[random]] = [array[random], array[cnt]];
   }

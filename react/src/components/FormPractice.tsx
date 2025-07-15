@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from "react";
+import { useState, useEffect } from "react";
 import Form from "react-bootstrap/Form";
 
 import Reading from "./Reading";
@@ -16,8 +16,9 @@ type FormProps = {
 export default function FormPractice({ title }: FormProps) {
   const originalData = getData();
   const [data, setData] = useState<Map<number, Inputs>>(originalData);
-
-  const randomIndexArray = useMemo(() => getRandomIndexArray(data.size), []);
+  const [randomIndexArray, setRandomIndexArray] = useState(() =>
+    getRandomIndexArray(data)
+  );
 
   const [dataSelected, setDataSelected] = useState<string>("1");
   const [voiceSelected, setVoiceSelected] = useState<string>("en-US");
@@ -25,8 +26,13 @@ export default function FormPractice({ title }: FormProps) {
   const [isSlashSelected, setIsSlashSelected] = useState<boolean>(true);
 
   useEffect(() => {
-    // setData();後で
-    console.log("dataを更新");
+    if (parseInt(dataSelected) === 2) {
+      const selectedData = new Map(
+        [...data].filter(([, val]) => val.isChecked)
+      );
+      setData(selectedData);
+      setRandomIndexArray(getRandomIndexArray(selectedData));
+    }
   }, [dataSelected]);
 
   return (
