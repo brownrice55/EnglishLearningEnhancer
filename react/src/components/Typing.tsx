@@ -20,10 +20,18 @@ export default function Typing({
   const currentKey: number = randomIndexArray[currentIndex];
   const currentText: Inputs | undefined = data.get(currentKey);
   const sentences: string[] = currentText
-    ? currentText.slashTextEn.replace(/\s+/g, " ").split(" / ")
+    ? currentText.slashTextEn
+        .replace(/\s+/g, " ")
+        .replace(/\s+\//g, "/")
+        .replace(/\/\s+/g, "/")
+        .split("/")
     : [];
   const sentencesJa: string[] = currentText
-    ? currentText.slashTextJa.replace(/\s+/g, " ").split(" / ")
+    ? currentText.slashTextJa
+        .replace(/\s+/g, " ")
+        .replace(/\s+\//g, "/")
+        .replace(/\/\s+/g, "/")
+        .split("/")
     : [];
 
   const sentenceIndexRef = useRef(sentenceIndex);
@@ -32,7 +40,7 @@ export default function Typing({
 
   const [charIndex2, setCharIndex2] = useState<number>(0);
   const currentTextForDisplay: string = currentText
-    ? currentText.slashTextEn.replace(/\s\/\s/g, " ").replace(/\s+/g, " ")
+    ? currentText.slashTextEn.replace(/\//g, " ").replace(/\s+/g, " ")
     : "";
   const currentTextJaForDisplay: string = currentText
     ? currentText.textJa.replace(/\s+/g, " ")

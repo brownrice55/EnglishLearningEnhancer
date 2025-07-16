@@ -99,7 +99,7 @@ export default function FormSettings({
           <p>
             英文（スラッシュ付き）
             <br />
-            ※「 / 」で区切ってください
+            ※「/」で区切ってください
           </p>
         </Form.Label>
         <Form.Control
@@ -109,8 +109,8 @@ export default function FormSettings({
           {...register("slashTextEn", {
             required: "必須です",
             pattern: {
-              value: /\s\/\s/,
-              message: "「 / 」で区切ってください",
+              value: /\//,
+              message: "「/」で区切ってください",
             },
           })}
         />
@@ -137,7 +137,7 @@ export default function FormSettings({
           <p>
             スラッシュ訳
             <br />
-            ※「 / 」で区切ってください
+            ※「/」で区切ってください
             <br />
             スラッシュ付き英文と対応する位置に日本語訳を入力してください
           </p>
@@ -148,7 +148,7 @@ export default function FormSettings({
           rows={5}
           {...register("slashTextJa", {
             required: "必須です",
-            pattern: { value: /\s\/\s/, message: "「 / 」で区切ってください" },
+            pattern: { value: /\//, message: "「/」で区切ってください" },
           })}
         />
         <div className="text-danger pt-2">{errors.slashTextJa?.message}</div>

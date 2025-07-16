@@ -36,6 +36,25 @@ export default function Home() {
       link: "dictation",
     },
   ];
+
+  const titleSettingsArray: DataType[] = [
+    {
+      title: "新規追加",
+      description: "練習したい文章（英語、日本語等）を追加してください。",
+      link: "add",
+    },
+    {
+      title: "編集・削除",
+      description: "一覧から編集・削除するデータを選んでください。",
+      link: "edit",
+    },
+    {
+      title: "その他の設定",
+      description: "一覧からたくさん練習したい文章を選んでください。",
+      link: "other",
+    },
+  ];
+
   return (
     <>
       <Header
@@ -45,6 +64,21 @@ export default function Home() {
       />
       <Row xs={1} md={2} className="g-4">
         {titleArray.map((val, index) => (
+          <Col key={index}>
+            <Link to={`/${val.link}`} className="text-decoration-none">
+              <Card>
+                <Card.Body>
+                  <Card.Title>{val.title}</Card.Title>
+                  <Card.Text>{val.description}</Card.Text>
+                </Card.Body>
+              </Card>
+            </Link>
+          </Col>
+        ))}
+      </Row>
+      <p className="lead mt-5">設定</p>
+      <Row xs={1} md={2} className="g-4">
+        {titleSettingsArray.map((val, index) => (
           <Col key={index}>
             <Link to={`/${val.link}`} className="text-decoration-none">
               <Card>

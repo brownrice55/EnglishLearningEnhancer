@@ -20,18 +20,22 @@ export default function FormPractice({ title }: FormProps) {
     getRandomIndexArray(data)
   );
 
+  const isChecked = [...data.values()].some((val) => val.isChecked);
+
   const [dataSelected, setDataSelected] = useState<string>("1");
   const [voiceSelected, setVoiceSelected] = useState<string>("en-US");
   const [rateSelected, setRateSelected] = useState<number>(0.5);
   const [isSlashSelected, setIsSlashSelected] = useState<boolean>(true);
 
   useEffect(() => {
-    if (parseInt(dataSelected) === 2) {
+    if (dataSelected === "2") {
       const selectedData = new Map(
         [...data].filter(([, val]) => val.isChecked)
       );
       setData(selectedData);
       setRandomIndexArray(getRandomIndexArray(selectedData));
+    } else if (dataSelected === "3") {
+      window.location.href = "/other";
     }
   }, [dataSelected]);
 
@@ -46,7 +50,7 @@ export default function FormPractice({ title }: FormProps) {
             onChange={(e) => setDataSelected(e.target.value)}
           >
             <option value="1">全ての問題</option>
-            <option value="2">チェックをつけた問題のみ</option>
+            {isChecked && <option value="2">チェックをつけた問題のみ</option>}
             <option value="3">練習する問題を選ぶ</option>
           </Form.Select>
         </Form.Group>
