@@ -7,7 +7,7 @@ import type { DataProps } from "../types/dataprops.type";
 
 export default function Writing({ data, randomIndexArray }: DataProps) {
   const [currentIndex, setCurrentIndex] = useState<number>(0);
-  const currentKey: number = randomIndexArray[currentIndex] + 1;
+  const currentKey: number = randomIndexArray[currentIndex];
   const displaySentence: Inputs | undefined = data.get(currentKey);
 
   const [isAnswerPage, setIsAnswerPage] = useState<boolean>(true);

@@ -57,6 +57,7 @@ export default function FormSettings({
     if (!selectedKey) {
       values.isChecked = false;
     }
+    values.textEn = values.slashTextEn.replace(/\//g, " ").replace(/\s+/g, " ");
     data.set(nextId, values);
     localStorage.setItem(
       "EnglishLearningEnhancerData",

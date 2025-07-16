@@ -25,6 +25,7 @@ export default function Typing({
         .replace(/\s+\//g, "/")
         .replace(/\/\s+/g, "/")
         .split("/")
+        .filter((val) => val)
     : [];
   const sentencesJa: string[] = currentText
     ? currentText.slashTextJa
@@ -32,6 +33,7 @@ export default function Typing({
         .replace(/\s+\//g, "/")
         .replace(/\/\s+/g, "/")
         .split("/")
+        .filter((val) => val)
     : [];
 
   const sentenceIndexRef = useRef(sentenceIndex);
@@ -39,9 +41,7 @@ export default function Typing({
   const [isStarted, setIsStarted] = useState<boolean>(false);
 
   const [charIndex2, setCharIndex2] = useState<number>(0);
-  const currentTextForDisplay: string = currentText
-    ? currentText.slashTextEn.replace(/\//g, " ").replace(/\s+/g, " ")
-    : "";
+  const currentTextForDisplay: string = currentText ? currentText.textEn : "";
   const currentTextJaForDisplay: string = currentText
     ? currentText.textJa.replace(/\s+/g, " ")
     : "";

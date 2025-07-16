@@ -18,7 +18,7 @@ export default function Dictation({
   rateSelected,
 }: DataPropsForDictation) {
   const [currentIndex, setCurrentIndex] = useState<number>(0);
-  const currentKey: number = randomIndexArray[currentIndex] + 1;
+  const currentKey: number = randomIndexArray[currentIndex];
   const displaySentence: Inputs | undefined = data.get(currentKey);
 
   const [isAnswerPage, setIsAnswerPage] = useState<boolean>(true);
@@ -32,7 +32,7 @@ export default function Dictation({
   ]);
 
   const displayEnglishText: string = displaySentence
-    ? displaySentence.slashTextEn.replace(" / ", " ")
+    ? displaySentence.textEn
     : "";
 
   let voice = new SpeechSynthesisUtterance(displayEnglishText);
