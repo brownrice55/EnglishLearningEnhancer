@@ -25,3 +25,7 @@ export function getRandomIndexArray(aData: Map<number, Inputs>) {
   }
   return array;
 }
+
+export function handleToAddPage() {
+  window.location.href = "/add";
+}

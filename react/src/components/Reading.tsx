@@ -71,7 +71,8 @@ export default function Reading({ data, randomIndexArray }: DataProps) {
           <div>
             <Stack gap={3} className="text-start px-5 py-3">
               <p>
-                {displayTime} - WPM:{wpm}
+                {displayTime} - WPM:{wpm}{" "}
+                {wpm < 150 ? "もう少し頑張ろう" : "目標達成！"}
               </p>
               <p>{displaySentence?.textEn}</p>
               <div className="bg-secondary-subtle pt-4 pb-3 px-4 mb-2">

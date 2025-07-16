@@ -1,12 +1,13 @@
 import { useState, useEffect } from "react";
 import Form from "react-bootstrap/Form";
+import Button from "react-bootstrap/Button";
 
 import Reading from "./Reading";
 import Typing from "./Typing";
 import Writing from "./Writing";
 import Dictation from "./Dictation";
 
-import { getData, getRandomIndexArray } from "../utils/common";
+import { getData, getRandomIndexArray, handleToAddPage } from "../utils/common";
 import type { Inputs } from "../types/inputs.type";
 
 type FormProps = {
@@ -41,91 +42,102 @@ export default function FormPractice({ title }: FormProps) {
 
   return (
     <>
-      <Form>
-        <Form.Group>
-          <Form.Select
-            aria-label="dataSelect"
-            id="dataSelect"
-            value={dataSelected}
-            onChange={(e) => setDataSelected(e.target.value)}
-          >
-            <option value="1">全ての問題</option>
-            {isChecked && <option value="2">チェックをつけた問題のみ</option>}
-            <option value="3">練習する問題を選ぶ</option>
-          </Form.Select>
-        </Form.Group>
-        {title === "typing" ? (
-          <>
-            <div className="d-flex justify-content-center">
-              <Form.Group className="pt-4">
-                <Form.Check
-                  type="switch"
-                  id="custom-switch"
-                  label="スラッシュ付き"
-                  checked={isSlashSelected}
-                  onChange={(e) => setIsSlashSelected(e.target.checked)}
-                />
-              </Form.Group>
-            </div>
-          </>
-        ) : title === "dictation" ? (
-          <>
-            <Form.Group>
-              <p className="my-3">自動音声の種類</p>
-              <Form.Select
-                aria-label="voiceSelect"
-                id="voiceSelect"
-                value={voiceSelected}
-                onChange={(e) => setVoiceSelected(e.target.value)}
-              >
-                <option value="en-US">アメリカ英語</option>
-                <option value="en-CA">カナダ英語</option>
-                <option value="en-GB">イギリス英語（今のところ非推奨）</option>
-                <option value="en-AU">
-                  オーストラリア英語（今のところ非推奨）
-                </option>
-              </Form.Select>
-            </Form.Group>
-            <Form.Group>
-              <p className="my-3">自動音声の速度</p>
-              <Form.Select
-                aria-label="rateSelect"
-                id="rateSelect"
-                value={rateSelected}
-                onChange={(e) => setRateSelected(Number(e.target.value))}
-              >
-                <option value="0.3">遅い</option>
-                <option value="0.5">普通</option>
-                <option value="1">速い</option>
-              </Form.Select>
-            </Form.Group>
-          </>
-        ) : (
-          ""
-        )}
-        <div className="text-center my-4">
-          {title === "reading" ? (
-            <Reading data={data} randomIndexArray={randomIndexArray} />
-          ) : title === "typing" ? (
-            <Typing
-              data={data}
-              randomIndexArray={randomIndexArray}
-              isSlashSelected={isSlashSelected}
-            />
-          ) : title === "writing" ? (
-            <Writing data={data} randomIndexArray={randomIndexArray} />
+      {data.size ? (
+        <Form>
+          <Form.Group>
+            <Form.Select
+              aria-label="dataSelect"
+              id="dataSelect"
+              value={dataSelected}
+              onChange={(e) => setDataSelected(e.target.value)}
+            >
+              <option value="1">全ての問題</option>
+              {isChecked && <option value="2">チェックをつけた問題のみ</option>}
+              <option value="3">練習する問題を選ぶ</option>
+            </Form.Select>
+          </Form.Group>
+          {title === "typing" ? (
+            <>
+              <div className="d-flex justify-content-center">
+                <Form.Group className="pt-4">
+                  <Form.Check
+                    type="switch"
+                    id="custom-switch"
+                    label="スラッシュ付き"
+                    checked={isSlashSelected}
+                    onChange={(e) => setIsSlashSelected(e.target.checked)}
+                  />
+                </Form.Group>
+              </div>
+            </>
           ) : title === "dictation" ? (
-            <Dictation
-              data={data}
-              randomIndexArray={randomIndexArray}
-              voiceSelected={voiceSelected}
-              rateSelected={rateSelected}
-            />
+            <>
+              <Form.Group>
+                <p className="my-3">自動音声の種類</p>
+                <Form.Select
+                  aria-label="voiceSelect"
+                  id="voiceSelect"
+                  value={voiceSelected}
+                  onChange={(e) => setVoiceSelected(e.target.value)}
+                >
+                  <option value="en-US">アメリカ英語</option>
+                  <option value="en-CA">カナダ英語</option>
+                  <option value="en-GB">
+                    イギリス英語（今のところ非推奨）
+                  </option>
+                  <option value="en-AU">
+                    オーストラリア英語（今のところ非推奨）
+                  </option>
+                </Form.Select>
+              </Form.Group>
+              <Form.Group>
+                <p className="my-3">自動音声の速度</p>
+                <Form.Select
+                  aria-label="rateSelect"
+                  id="rateSelect"
+                  value={rateSelected}
+                  onChange={(e) => setRateSelected(Number(e.target.value))}
+                >
+                  <option value="0.3">遅い</option>
+                  <option value="0.5">普通</option>
+                  <option value="1">速い</option>
+                </Form.Select>
+              </Form.Group>
+            </>
           ) : (
             ""
           )}
-        </div>
-      </Form>
+          <div className="text-center my-4">
+            {title === "reading" ? (
+              <Reading data={data} randomIndexArray={randomIndexArray} />
+            ) : title === "typing" ? (
+              <Typing
+                data={data}
+                randomIndexArray={randomIndexArray}
+                isSlashSelected={isSlashSelected}
+              />
+            ) : title === "writing" ? (
+              <Writing data={data} randomIndexArray={randomIndexArray} />
+            ) : title === "dictation" ? (
+              <Dictation
+                data={data}
+                randomIndexArray={randomIndexArray}
+                voiceSelected={voiceSelected}
+                rateSelected={rateSelected}
+              />
+            ) : (
+              ""
+            )}
+          </div>
+        </Form>
+      ) : (
+        <>
+          <p>練習したい文章（英語、日本語等）を追加してください。</p>
+          <Button className="py-3 px-5" onClick={handleToAddPage}>
+            新規追加
+          </Button>
+        </>
+      )}
     </>
   );
 }
