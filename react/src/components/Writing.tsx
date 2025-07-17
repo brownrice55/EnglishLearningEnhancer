@@ -36,11 +36,7 @@ export default function Writing({ data, randomIndexArray }: DataProps) {
           <Form.Group className="mb-3">
             <Form.Control id="textarea" as="textarea" rows={5} />
           </Form.Group>
-          {!isAnswerPage ? (
-            <p>{displaySentence?.slashTextEn.replace(" / ", " ")}</p>
-          ) : (
-            ""
-          )}
+          {!isAnswerPage ? <p>{displaySentence?.textEn}</p> : ""}
         </Stack>
         {isAnswerPage ? (
           <Button className="py-3 px-5" onClick={handleConfirm}>
