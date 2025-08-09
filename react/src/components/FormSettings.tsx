@@ -24,6 +24,7 @@ export default function FormSettings({
     selectedData = data.get(selectedKey);
   }
   const defaultValues = {
+    textEn: "",
     slashTextEn: "",
     textJa: "",
     slashTextJa: "",
@@ -44,11 +45,16 @@ export default function FormSettings({
     register,
     handleSubmit,
     reset,
+    getValues,
     formState: { errors, isSubmitSuccessful },
   } = useForm({
     defaultValues,
     mode: "onChange",
   });
+
+  const [alert, setAlert] = useState<string>("");
+  const alertText = "英文とスラッシュ訳のスラッシュ「/」の数を合わせてください";
+  const alertText2 = "スラッシュ「/」で区切ってください";
 
   const onsubmit: SubmitHandler<Inputs> = (values) => {
     if (!selectedKey) {
@@ -95,23 +101,31 @@ export default function FormSettings({
 
   return (
     <Form onSubmit={handleSubmit(onsubmit, onerror)} noValidate>
+      <div className="text-danger pb-3">{alert}</div>
       <Form.Group className="mb-3">
         <Form.Label htmlFor="slashTextEn">
           <p>
             英文（スラッシュ付き）
-            <br />
-            ※「/」で区切ってください
+            <br />※{alertText2}
           </p>
         </Form.Label>
         <Form.Control
           id="slashTextEn"
           as="textarea"
           rows={5}
+          className={alert ? "border border-danger border-3" : ""}
           {...register("slashTextEn", {
             required: "必須です",
             pattern: {
               value: /\//,
-              message: "「/」で区切ってください",
+              message: alertText2,
+            },
+            validate: () => {
+              const { slashTextEn, slashTextJa } = getValues();
+              const conditions =
+                slashTextEn.split("/").length !== slashTextJa.split("/").length;
+              setAlert(conditions ? alertText : "");
+              return !conditions;
             },
           })}
         />
@@ -137,8 +151,7 @@ export default function FormSettings({
         <Form.Label htmlFor="slashTextJa">
           <p>
             スラッシュ訳
-            <br />
-            ※「/」で区切ってください
+            <br />※{alertText2}
             <br />
             スラッシュ付き英文と対応する位置に日本語訳を入力してください
           </p>
@@ -147,9 +160,20 @@ export default function FormSettings({
           id="slashTextJa"
           as="textarea"
           rows={5}
+          className={alert ? "border border-danger border-3" : ""}
           {...register("slashTextJa", {
             required: "必須です",
-            pattern: { value: /\//, message: "「/」で区切ってください" },
+            pattern: {
+              value: /\//,
+              message: alertText2,
+            },
+            validate: () => {
+              const { slashTextEn, slashTextJa } = getValues();
+              const conditions =
+                slashTextEn.split("/").length !== slashTextJa.split("/").length;
+              setAlert(conditions ? alertText : "");
+              return !conditions;
+            },
           })}
         />
         <div className="text-danger pt-2">{errors.slashTextJa?.message}</div>
