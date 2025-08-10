@@ -8,6 +8,11 @@ type HeaderProps = {
 };
 
 export default function Header({ title, description, keywords }: HeaderProps) {
+  const handleStopVoice = () => {
+    if (title === "ディクテーション" && speechSynthesis.speaking) {
+      speechSynthesis.cancel();
+    }
+  };
   return (
     <>
       <Helmet>
@@ -18,7 +23,9 @@ export default function Header({ title, description, keywords }: HeaderProps) {
       <Breadcrumb>
         {title !== "ホーム" ? (
           <>
-            <Breadcrumb.Item href="/">ホーム</Breadcrumb.Item>
+            <Breadcrumb.Item href="/" onClick={handleStopVoice}>
+              ホーム
+            </Breadcrumb.Item>
             <Breadcrumb.Item active>{title}</Breadcrumb.Item>
           </>
         ) : (
