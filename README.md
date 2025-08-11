@@ -31,7 +31,10 @@ Could you please let me know if there are any errors in my English or code?</p>
 <p>In addition to the functionalities mentioned above, I will include features for adding new data, editing existing data, and deleting data.</p>
 <p>上記以外に、データの新規追加、編集、削除ができます。</p>
 
-## メモ
+## JavaScript で実装
+
+### メモ
+
 <ul>
 <li>WPMを保存して経過を確認できるようにしたい。</li>
 <li>速く読めた文章はしばらく表示しないようにしたい（それぞれの機能の練習回数等の履歴を表示するか検討する）。</li>
@@ -43,6 +46,7 @@ Could you please let me know if there are any errors in my English or code?</p>
 </ul>
 
 ### メモ-実装・対応済み
+
 <ul>
 <li><s>それぞれの画面で文章のデータをランダムに表示する。</s></li>
 <li><s>パス名の保管は任意。音声データのパスがない場合は自動音声を使う。</s></li>
@@ -58,7 +62,8 @@ Could you please let me know if there are any errors in my English or code?</p>
 <li><s>勉強中に残りの問題数を表示するか検討。</s></li>
 </ul>
 
-## 参考
+### 参考
+
 <ul>
 <li>https://janken.asotetu.work/js_tip/</li>
 <li>https://developer.mozilla.org/ja/docs/Web/API/SpeechSynthesis</li>
@@ -69,7 +74,8 @@ Could you please let me know if there are any errors in my English or code?</p>
 <li>https://qiita.com/silane1001/items/a29602c7c8c507349e4e</li>
 </ul>
 
-### Fisher-Yates shuffle関連 
+#### Fisher-Yates shuffle 関連
+
 <ul>
 <li>https://tech-blog.s-yoshiki.com/entry/281</li>
 <li>https://www.sejuku.net/blog/22432</li>
@@ -78,7 +84,17 @@ Could you please let me know if there are any errors in my English or code?</p>
 <li>https://zenn.dev/yoheimuta/articles/89e9b85e01fc4f</li>
 </ul>
 
-### reset css
+#### reset css
+
 <ul>
 <li>https://github.com/nicolas-cusan/destyle.css</li>
+</ul>
+
+## React.js で実装
+
+### 参考
+
+<ul>
+<li>https://react-bootstrap.github.io/</li>
+<li>https://react-hook-form.com/</li>
 </ul>
