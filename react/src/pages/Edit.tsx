@@ -54,7 +54,7 @@ export default function Edit() {
             {[...data].map(([key, val]) => (
               <ListGroup.Item className="row" key={key}>
                 <Row>
-                  <Col xs={8}>{val.slashTextEn}</Col>
+                  <Col xs={8}>{val.textEn}</Col>
                   <Col className="text-end">
                     <Button
                       className="px-3 me-3"

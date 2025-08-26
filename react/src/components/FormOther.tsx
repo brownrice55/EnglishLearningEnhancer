@@ -32,7 +32,7 @@ export default function FormOther() {
               <ListGroup.Item key={key}>
                 <Form.Check
                   inline
-                  label={val.slashTextEn}
+                  label={val.textEn}
                   name={`text${key}`}
                   id={`text${key}`}
                   checked={val.isChecked}

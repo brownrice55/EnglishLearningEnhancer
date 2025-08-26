@@ -11,6 +11,7 @@ export default function Writing({ data, randomIndexArray }: DataProps) {
   const displaySentence: Inputs | undefined = data.get(currentKey);
 
   const [isAnswerPage, setIsAnswerPage] = useState<boolean>(true);
+  const [textareaValue, setTextareaValue] = useState<string>("");
 
   const handleConfirm = () => {
     setIsAnswerPage(false);
@@ -21,6 +22,7 @@ export default function Writing({ data, randomIndexArray }: DataProps) {
     setCurrentIndex((prev) =>
       prev === randomIndexArray.length - 1 ? 0 : prev + 1
     );
+    setTextareaValue("");
   };
 
   return (
@@ -34,7 +36,13 @@ export default function Writing({ data, randomIndexArray }: DataProps) {
             ""
           )}
           <Form.Group className="mb-3">
-            <Form.Control id="textarea" as="textarea" rows={5} />
+            <Form.Control
+              id="textarea"
+              as="textarea"
+              rows={5}
+              value={textareaValue}
+              onChange={(e) => setTextareaValue(e.target.value)}
+            />
           </Form.Group>
           {!isAnswerPage ? <p>{displaySentence?.textEn}</p> : ""}
         </Stack>
