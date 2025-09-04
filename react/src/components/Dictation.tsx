@@ -25,6 +25,7 @@ export default function Dictation({
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [voiceBtnText, setVoiceBtnText] = useState<string>("音声スタート");
   const [isFirstTime, setIsFirstTime] = useState<boolean>(true);
+  const [textareaValue, setTextareaValue] = useState<string>("");
 
   const [valuesForVoice, setValuesForVoice] = useState<[string, number]>([
     voiceSelected,
@@ -60,6 +61,7 @@ export default function Dictation({
     speechSynthesis.cancel();
     setVoiceBtnText("音声スタート");
     setIsPlaying(false);
+    setTextareaValue("");
   };
 
   const handleVoice = () => {
@@ -96,7 +98,13 @@ export default function Dictation({
         </Button>
         <Stack gap={2} className="text-start p-3 py-2">
           <Form.Group className="mb-3">
-            <Form.Control id="textarea" as="textarea" rows={5} />
+            <Form.Control
+              id="textarea"
+              as="textarea"
+              rows={5}
+              value={textareaValue}
+              onChange={(e) => setTextareaValue(e.target.value)}
+            />
           </Form.Group>
           {!isAnswerPage ? (
             <>
